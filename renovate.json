@@ -26,7 +26,7 @@
         "before 6am on monday"
       ],
       "matchPackageNames": [
-        "/^ghcr\\.io/fluxcd//"
+        "/^ghcr\\.io\\/fluxcd\\//"
       ]
     },
     {
@@ -48,6 +48,13 @@
       "schedule": [
         "before 6am on monday"
       ]
+    },
+    {
+      "description": "OpenClaw image is managed by Flux Image Automation",
+      "matchPackageNames": [
+        "ghcr.io/openclaw/openclaw"
+      ],
+      "enabled": false
     }
   ],
   "prConcurrentLimit": 10,

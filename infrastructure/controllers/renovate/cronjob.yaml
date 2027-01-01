@@ -26,13 +26,15 @@ spec:
               type: RuntimeDefault
           containers:
             - name: renovate
-              image: ghcr.io/renovatebot/renovate:43  # Major version tag — auto-updates within v39.x
+              image: ghcr.io/renovatebot/renovate:45.60.6
               securityContext:
                 allowPrivilegeEscalation: false
-                readOnlyRootFilesystem: false  # Renovate needs to write temp files during clone/analysis
+                readOnlyRootFilesystem: false
                 capabilities:
                   drop: ["ALL"]
               env:
+                - name: NODE_OPTIONS
+                  value: "--max-old-space-size=1536"
                 - name: RENOVATE_PLATFORM
                   value: "github"
                 - name: RENOVATE_REPOSITORIES
@@ -46,8 +48,8 @@ spec:
                   value: "info"
               resources:
                 requests:
-                  cpu: 250m
-                  memory: 512Mi
-                limits:
-                  cpu: "1"
+                  cpu: 500m
                   memory: 1Gi
+                limits:
+                  cpu: 1000m
+                  memory: 2Gi
